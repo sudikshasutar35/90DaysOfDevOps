@@ -1,3 +1,4 @@
+
 #!/bin/bash
 
 SERVICE="nginx"
@@ -5,7 +6,7 @@ SERVICE="nginx"
 read -p "Do you want to check the status? (y/n): " CHOICE
 
 if [ "$CHOICE" = "y" ]; then
-    if systemctl is-active --quiet "$SERVICE"; then
+    if systemctl status "$SERVICE" --no-pager; then
         echo "$SERVICE is active"
     else
         echo "$SERVICE is not active"

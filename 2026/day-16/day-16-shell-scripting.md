@@ -1,6 +1,7 @@
 # Day 16 – Shell Scripting Basics
 
 ## Overview
+
 Today I learned the fundamentals of Bash shell scripting, including shebang, variables, user input, conditional statements, and service status checking.
 
 ## Task 1: First Shell Script
@@ -14,12 +15,14 @@ echo "Hello, DevOps!"
 ```
 
 **Execution:**
+
 ```bash
 chmod +x hello.sh
 ./hello.sh
 ```
 
 **Output:**
+
 ```text
 Hello, DevOps!
 ```
@@ -42,11 +45,13 @@ echo "Hello, I am $NAME and I am a $ROLE"
 ```
 
 **Execution:**
+
 ```bash
 bash variables.sh
 ```
 
 **Output:**
+
 ```text
 Hello, I am Sudiksha and I am a DevOps Engineer
 ```
@@ -56,13 +61,15 @@ Hello, I am Sudiksha and I am a DevOps Engineer
 - Single quotes (`' '`) treat variables as literal text.
 - Double quotes (`" "`) expand variables and display their values.
 
-Example:
+**Example:**
+
 ```bash
 echo 'Hello, $NAME'
 echo "Hello, $NAME"
 ```
 
-Output:
+**Output:**
+
 ```text
 Hello, $NAME
 Hello, Sudiksha
@@ -82,11 +89,13 @@ echo "Hello $NAME, your favourite tool is $TOOL"
 ```
 
 **Execution:**
+
 ```bash
 bash greet.sh
 ```
 
 **Output:**
+
 ```text
 Enter your name: Sudiksha
 Enter your favourite tool: Docker
@@ -114,6 +123,7 @@ fi
 ```
 
 **Execution:**
+
 ```bash
 bash check_number.sh
 ```
@@ -143,6 +153,7 @@ fi
 ```
 
 **Execution:**
+
 ```bash
 bash file_check.sh
 ```
@@ -171,7 +182,7 @@ SERVICE="nginx"
 read -p "Do you want to check the status? (y/n): " CHOICE
 
 if [ "$CHOICE" = "y" ]; then
-    if systemctl is-active --quiet "$SERVICE"; then
+    if systemctl status "$SERVICE" --no-pager; then
         echo "$SERVICE is active"
     else
         echo "$SERVICE is not active"
@@ -184,16 +195,16 @@ fi
 ```
 
 **Execution:**
+
 ```bash
 bash server_check.sh
 ```
 
 **Test Outputs:**
 
-```text
-Do you want to check the status? (y/n): y
-nginx is not active
-```
+When the user selects `y`, the script displays the service status using `systemctl status` and prints whether the service is active or not.
+
+When the user selects `n`:
 
 ```text
 Do you want to check the status? (y/n): n
