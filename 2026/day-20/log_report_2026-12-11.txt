@@ -1,0 +1,27 @@
+
+========================================
+       DAILY LOG ANALYSIS REPORT
+========================================
+
+Date of Analysis: 2026-12-11
+Log File Name: sample_log.log
+
+--- General Summary ---
+Total Lines Processed: 30
+Total Error Count: 20
+
+--- Top 5 Error Messages ---
+      5 Connection timed out
+      4 Permission denied
+      4 File not found
+      2 Out of memory
+      2 Disk I/O error
+
+--- Critical Events ---
+Line 6: 2026-12-11 08:20:10 CRITICAL Disk space below threshold
+Line 13: 2026-12-11 09:05:15 CRITICAL Database connection lost
+Line 23: 2026-12-11 09:55:15 CRITICAL Server overheating
+
+========================================
+          END OF REPORT
+========================================
